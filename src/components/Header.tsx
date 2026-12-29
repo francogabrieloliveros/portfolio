@@ -1,15 +1,35 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Logo } from "@/components/Logo";
 import { MenuIcon, CloseIcon } from "@/components/icons";
 import { nav } from "@/lib/data";
 
 export function Header() {
-  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  // Position-based active state: whichever section is most in view wins.
+  // IntersectionObserver is a native browser API — no library needed.
+  const [active, setActive] = useState<string | null>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        setActive(visible[0]?.target.id || null);
+      },
+      { threshold: 0.25, rootMargin: "-10% 0% -60% 0%" }
+    );
+
+    nav.forEach((item) => {
+      const el = document.getElementById(item.href.slice(1));
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-6">
@@ -28,7 +48,7 @@ export function Header() {
 
           <div className="relative flex items-center justify-between">
             <Link
-              href="/"
+              href="#hero"
               className="flex items-center gap-2.5"
               onClick={() => setOpen(false)}
             >
@@ -40,13 +60,14 @@ export function Header() {
 
             <nav className="hidden items-center gap-1 md:flex">
               {nav.map((item) => {
-                const active = pathname === item.href;
+                const activeItem = active === item.href;
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
+                    onClick={() => setOpen(false)}
                     className={`rounded-full px-4 py-2 text-sm transition-colors ${
-                      active
+                      activeItem
                         ? "bg-ink text-mist"
                         : "text-gray-800 hover:bg-paper/60 hover:text-ink"
                     }`}
@@ -58,7 +79,7 @@ export function Header() {
             </nav>
 
             <Link
-              href="/contact"
+              href="#hero"
               className="hidden rounded-full bg-ink px-5 py-2 text-sm text-mist transition-transform hover:scale-[1.03] md:inline-block"
             >
               Connect with me
@@ -85,14 +106,14 @@ export function Header() {
           <div className="backdrop-blur-[3px] shadow-lg border border-[rgba(255,255,255,0.5)] relative mt-2 overflow-hidden rounded-[1.75rem] p-3 md:hidden bg-white/40">
             <nav className="flex flex-col gap-1">
               {nav.map((item) => {
-                const active = pathname === item.href;
+                const activeItem = active === item.href;
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
                     className={`rounded-2xl px-4 py-3 text-base transition-colors ${
-                      active
+                      activeItem
                         ? "bg-ink text-mist"
                         : "text-ink/80 hover:bg-paper/70"
                     }`}
@@ -102,7 +123,7 @@ export function Header() {
                 );
               })}
               <Link
-                href="/contact"
+                href="#hero"
                 onClick={() => setOpen(false)}
                 className="mt-1 rounded-2xl bg-ink px-4 py-3 text-center text-base text-mist"
               >

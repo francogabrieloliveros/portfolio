@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   title: `${site.name} — ${site.role}`,
   description: site.claim,
 };
+// Single page: one document title lives here; sections carry their own
+// headings for on-page sectioning.
 
 export default function RootLayout({
   children,

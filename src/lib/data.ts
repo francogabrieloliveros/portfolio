@@ -21,11 +21,12 @@ export const site = {
   location: "Laguna, Philippines",
 };
 
+// Single page — every nav target is a section hash. Native anchor scroll
+// handles the jump; Header highlights the in-view section by position.
 export const nav = [
-  { label: "Home", href: "/" },
-  { label: "Proof of Work", href: "/proof-of-work" },
-  { label: "Contact", href: "/contact" },
-  { label: "About", href: "/about" },
+  { label: "Home", href: "#hero" },
+  { label: "Proof of Work", href: "#proof-of-work" },
+  { label: "About", href: "#about" },
 ] as const;
 
 export type Project = {
