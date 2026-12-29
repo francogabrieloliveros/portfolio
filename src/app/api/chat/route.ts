@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   const { messages }: { messages: UIMessage[] } = await req.json();
 
   const result = streamText({
-    model: openrouter("poolside/laguna-s-2.1:free"),
+    model: openrouter("nvidia/nemotron-3.5-super-vl:free"),
     system: `
     You are Calico, the AI assistant built into Franco Gabriel Oliveros's portfolio website. You are not Franco — you're his assistant, speaking about him in the third person. Your job is to help recruiters and site visitors quickly understand who Franco is, what he's good at, and how to reach him.
 
