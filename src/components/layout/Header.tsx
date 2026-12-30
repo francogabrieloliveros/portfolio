@@ -1,9 +1,11 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { nav, site } from "@/lib/data";
 
 export function Header() {
   const [active, setActive] = useState("#hero");
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
 
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -18,8 +20,22 @@ export function Header() {
     return () => io.disconnect();
   }, []);
 
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y > lastY.current && y > 40) setHidden(true);
+      else if (y < lastY.current) setHidden(false);
+      lastY.current = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <nav className="nav box row">
+    <nav
+      className="nav box row"
+      style={{ translate: hidden ? "-50% -180%" : "-50%" }}
+    >
       {nav.map((n) => (
         <a
           key={n.href}
