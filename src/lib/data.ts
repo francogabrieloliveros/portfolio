@@ -18,9 +18,9 @@ export const site = {
 
 export const nav = [
   { label: "Home", href: "#hero" },
+  { label: "Qualifications", href: "#qualifications" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#proof-of-work" },
-  { label: "Education", href: "#education" },
   { label: "About", href: "#about" },
 ] as const;
 
@@ -204,17 +204,17 @@ export const languages = [
   "R",
 ];
 
-export type EducationItem = {
-  school: string;
+export type QualificationItem = {
+  organization: string;
   location: string;
   period: string;
   detail?: string;
   tags?: string[];
 };
 
-export const education: EducationItem[] = [
+export const qualification: QualificationItem[] = [
   {
-    school: "University of the Philippines Los Baños",
+    organization: "University of the Philippines Los Baños",
     location: "Laguna, Philippines",
     period: "2024 — Present",
     detail: "BS Computer Science",
@@ -233,7 +233,7 @@ export const education: EducationItem[] = [
     ],
   },
   {
-    school: "Calamba City Science Integrated School",
+    organization: "Calamba City Science Integrated School",
     location: "Laguna, Philippines",
     period: "2022 — 2024",
     tags: ["Arduino"],

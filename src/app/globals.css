@@ -194,19 +194,11 @@ body::before {
     cursor: grab;
     scrollbar-width: none;
 }
-.slide-frame {
+.slide {
     flex: 0 0 88%;
     scroll-snap-align: start;
     display: grid;
-    padding-top: 8px;
-}
-.slide {
-    display: grid;
     grid-template-columns: 1fr 1fr;
-    transition: all 0.2s ease-in;
-}
-.slide-frame:hover .slide {
-    translate: 0 -6px;
 }
 .grid {
     display: grid;

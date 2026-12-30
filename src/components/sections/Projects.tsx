@@ -10,11 +10,7 @@ const all = [leadProject, ...secondaryProjects];
 function Card({ p, slide }: { p: Project; slide?: boolean }) {
   return (
     <article
-      className={
-        slide
-          ? "box slide transition-all! hover:shadow-[18px_18px_0_#000]!"
-          : "box transition-all! hover:-translate-1 hover:shadow-[18px_18px_0_#000]!"
-      }
+      className={`transition-all hover:shadow-[18px_18px_0_#000]! ${slide ? "box slide" : "box hover:-translate-1"}`}
     >
       <div className="thumb" tabIndex={0}>
         <Dither src={`/dither${p.image}`} />
@@ -123,9 +119,7 @@ export function Projects() {
           onPointerLeave={release}
         >
           {all.map((p) => (
-            <div key={p.slug} className="slide-frame">
-              <Card p={p} slide />
-            </div>
+            <Card key={p.slug} p={p} slide />
           ))}
         </div>
       )}
