@@ -228,10 +228,6 @@ article:hover .thumb img,
 .cols {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    border-top: 2px solid #000;
-}
-.cols > div {
-    padding: 20px 20px 20px 0;
 }
 [data-reveal] {
     opacity: 0;

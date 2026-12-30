@@ -206,13 +206,33 @@ export const languages = [
 
 export type QualificationItem = {
   organization: string;
-  location: string;
+  location?: string;
   period: string;
   detail?: string;
+  points?: string[];
   tags?: string[];
 };
 
 export const qualification: QualificationItem[] = [
+  {
+    organization: "FlyRank AI",
+    detail: "Backend AI Engineering Intern",
+    period: "July 2026 — August 2026",
+    points: [
+      "Built a job matching workflow using n8n and NVIDIA Nemotron-3 Super that routinely fetches jobs, evaluates listing requirements against personal technical skills, and appends promising matches to Google Sheets.",
+      "Automated end-to-end API validation by engineering an autonomous agent with the Vercel AI SDK that executes multi-step tool calling to test endpoints, simulate edge cases, detect runtime errors, and write execution summaries.",
+      "Engineered an automated image classification API that achieved 70% accuracy by utilizing cosine similarity on embedded vectors generated through Nex-N2.5 Pro vision and NVIDIA Llama-Nemotron embeddings.",
+    ],
+    tags: [
+      "Next.js",
+      "PostgreSQL",
+      "n8n",
+      "MCP",
+      "Vercel AI SDK",
+      "Embeddings",
+      "Claude Code",
+    ],
+  },
   {
     organization: "University of the Philippines Los Baños",
     location: "Laguna, Philippines",
@@ -236,21 +256,21 @@ export const qualification: QualificationItem[] = [
     organization: "Calamba City Science Integrated School",
     location: "Laguna, Philippines",
     period: "2022 — 2024",
-    tags: ["Arduino"],
+    tags: ["C", "Arduino"],
   },
 ];
 
 export const capabilities = [
   {
-    title: "Real-time, multi-user systems",
-    desc: "Event-driven backends that keep shared state consistent as concurrent clients join, act, and leave — the Socket.IO layer behind Draw Collab.",
+    title: "Multi-user systems",
+    desc: "Event-driven backends that keep shared state consistent as concurrent clients join, act, and leave; the Socket.IO layer behind Draw Collab.",
   },
   {
-    title: "AI-powered products",
-    desc: "LLM-backed features, from simple API integrations like Chef Bot to the RAG and MCP-driven systems I'm currently building toward.",
+    title: "AI Integration",
+    desc: "LLM-backed features, from simple API integrations like Chef Bot to the RAG and MCP-driven systems.",
   },
   {
-    title: "Full-stack delivery",
-    desc: "Comfortable owning a feature end to end — React/Flutter interfaces, Express/Node APIs, and the CI/CD to ship them (GitHub Actions, Docker).",
+    title: "Full-stack",
+    desc: "React/Flutter interfaces, Express/Node APIs, and the CI/CD to ship them (GitHub Actions, Docker).",
   },
 ];
