@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { site } from "@/lib/data";
+import { Effects } from "@/components/Effects";
 import { Calico } from "@/components/Calico";
 
 const bodyFace = Roboto({
@@ -28,6 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${bodyFace.variable}`}>
       <body>
+        <Effects />
         <Header />
         <main>{children}</main>
         <Footer />

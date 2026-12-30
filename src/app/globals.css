@@ -3,8 +3,8 @@
 
 @theme inline {
     --color-ink: #000000;
-    --color-mist: #eeeeee;
-    --color-teal: #72c3d2;
+    --color-mist: #f2f2ef;
+    --color-teal: #1f2fe0;
     --color-teal-soft: #bfe3e9;
     --color-paper: #ffffff;
 
@@ -24,20 +24,8 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background-color: var(--background);
-    background-image: url("/textures/grid-bg.png");
-    background-repeat: repeat;
-    background-size: 420px;
-    color: var(--foreground);
-    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-    font-weight: 300;
-    -webkit-font-smoothing: antialiased;
-}
+html{background:#f2f2ef}
+body{color:#000;font-family:var(--font-body),sans-serif;font-weight:300}
 
 h1,
 h2,
@@ -59,59 +47,32 @@ h4,
     outline-offset: 3px;
 }
 
-/* ---------------------------------------------------------------------- */
-/* Liquid glass — the header's signature surface.                         */
-/* ---------------------------------------------------------------------- */
 
-.glass {
-    background: color-mix(in srgb, var(--color-paper) 55%, transparent);
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    border: 1px solid color-mix(in srgb, var(--color-paper) 60%, transparent);
-    box-shadow:
-        0 1px 1px color-mix(in srgb, var(--color-paper) 70%, transparent) inset,
-        0 8px 30px -12px rgba(0, 0, 0, 0.25);
-}
-
-.glass-dark {
-    background: color-mix(in srgb, var(--color-ink) 55%, transparent);
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    border: 1px solid color-mix(in srgb, var(--color-paper) 12%, transparent);
-}
-
-.liquid-blob {
-    border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%;
-    animation: liquid-morph 14s ease-in-out infinite;
-    filter: blur(28px);
-}
-
-@keyframes liquid-morph {
-    0%,
-    100% {
-        border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%;
-        transform: translate3d(0, 0, 0) scale(1);
-    }
-    33% {
-        border-radius: 62% 38% 45% 55% / 55% 60% 40% 45%;
-        transform: translate3d(3%, -4%, 0) scale(1.06);
-    }
-    66% {
-        border-radius: 50% 50% 38% 62% / 35% 55% 45% 65%;
-        transform: translate3d(-4%, 3%, 0) scale(0.97);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .liquid-blob {
-        animation: none;
-    }
-    html {
-        scroll-behavior: auto;
-    }
-}
-
-/* Rigid grid rule — the deliberate counterweight to the liquid header.    */
-.rigid-frame {
-    border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
-}
+body::before{content:"";position:fixed;inset:0;z-index:-2;opacity:.35;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grid-fx{position:fixed;inset:0;z-index:-1;width:100vw;height:100vh;pointer-events:none}
+.corner{position:fixed;z-index:60;width:min(22vw,260px);height:min(30vh,260px);border:0 solid #000;pointer-events:none;transition:inset .35s cubic-bezier(.2,.9,.2,1.2)}
+.tl{inset:36px auto auto 36px;border-width:1px 0 0 1px}.br{inset:auto 14px 14px auto;border-width:0 1px 1px 0}
+.moving .tl{inset:6px auto auto 6px}.moving .br{inset:auto 2px 2px auto}
+.wrap{width:min(100% - 40px,1080px);margin-inline:auto;padding-block:80px;scroll-margin-top:40px}
+.h{font-size:clamp(38px,6vw,67px);line-height:1;margin-bottom:28px}
+.box{border:2px solid #000;background:#f2f2ef;box-shadow:6px 6px 0 #000}
+.btn{display:inline-block;border:2px solid #000;background:#f2f2ef;color:#000;padding:10px 18px;font-weight:400;cursor:pointer}
+.btn:hover,.btn[aria-pressed=true]{background:#1f2fe0;color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nav{position:fixed;top:12px;left:50%;translate:-50%;z-index:70;flex-wrap:nowrap;gap:2px;padding:4px;white-space:nowrap}
+.nav a{padding:6px 10px;font-size:14px}.nav a[aria-current]{background:#000;color:#fff}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.name{font-size:clamp(64px,17vw,230px);line-height:.95}
+.portrait{position:absolute;right:0;bottom:0;width:min(52%,540px);aspect-ratio:420/447}
+.intro{position:relative;max-width:420px;margin-top:24px;font-size:21px}
+.track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 8px 16px 0;cursor:grab;scrollbar-width:none}
+.slide{flex:0 0 88%;scroll-snap-align:start;display:grid;grid-template-columns:1fr 1fr}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.thumb{position:relative;aspect-ratio:1;align-self:start;background:#fff}
+.thumb canvas{width:100%;height:100%;image-rendering:pixelated}
+.thumb img{object-fit:cover;opacity:0;transition:opacity .25s}
+article:hover .thumb img,.thumb:focus img{opacity:1}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:2px solid #000}.cols>div{padding:20px 20px 20px 0}
+[data-reveal]{opacity:0;translate:0 24px;transition:opacity .6s var(--d,0s),translate .6s var(--d,0s)}[data-reveal].in{opacity:1;translate:0}
+@media(max-width:720px){.hero{justify-content:flex-start;padding-top:96px}.portrait{position:relative;width:100%;order:3}.slide{grid-template-columns:1fr}.corner{width:56px;height:56px}}
+@media(prefers-reduced-motion:reduce){[data-reveal]{opacity:1;translate:0;transition:none}.corner{display:none}}

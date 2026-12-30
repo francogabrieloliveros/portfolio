@@ -25,7 +25,8 @@ export const site = {
 // handles the jump; Header highlights the in-view section by position.
 export const nav = [
   { label: "Home", href: "#hero" },
-  { label: "Proof of Work", href: "#proof-of-work" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#proof-of-work" },
   { label: "About", href: "#about" },
 ] as const;
 
