@@ -13,13 +13,12 @@ export function About() {
         skip it.
       </blockquote>
       <p className="max-w-2xl my-10" data-reveal>
-        I&apos;m a Computer Science student at the University of the
-        Philippines Los Baños who cares more about what happens when 50 people
-        hit a system at once than what happens in the demo with one. That
-        habit — building for the real load, not the happy path — is what
-        I&apos;m carrying from real-time backend work into AI engineering:
-        pipelines and LLM integrations that stay correct and responsive once
-        actual users show up.
+        I&apos;m a Computer Science student at the University of the Philippines
+        Los Baños who cares more about what happens when 50 people hit a system
+        at once than what happens in the demo with one. That habit — building
+        for the real load, not the happy path — is what I&apos;m carrying from
+        real-time backend work into AI engineering: pipelines and LLM
+        integrations that stay correct and responsive once actual users show up.
       </p>
       <div className="cols">
         {capabilities.map((c, i) => (
