@@ -39,7 +39,7 @@ export type Project = {
 
 export const leadProject: Project = {
   slug: "draw-collab",
-  title: "Draw Collab",
+  title: "Draw Collab/ Artemis",
   blurb: "Real-time collaborative canvas, synced across every open tab.",
   desc: "A collaborative drawing app where every stroke is broadcast to the room the instant it's made. Built the Socket.IO event layer to reconcile concurrent drawing actions from many clients at once without dropping or reordering strokes, and to replay full canvas state to anyone joining mid-session.",
   tags: [
