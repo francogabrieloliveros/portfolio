@@ -32,7 +32,10 @@ export function Calico() {
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
       {isOpen && (
         <div className="box flex h-96 w-[min(20rem,calc(100vw-48px))] flex-col">
-          <div data-lenis-prevent className="flex-1 space-y-3 overflow-y-auto p-4">
+          <div
+            data-lenis-prevent
+            className="flex-1 space-y-3 overflow-y-auto p-4"
+          >
             <div className="max-w-[85%] border border-ink bg-white px-3 py-2 text-sm text-gray-800">
               Hi I&apos;m Calico! Franco&apos;s AI chatbot assistant. How can I
               help you today?

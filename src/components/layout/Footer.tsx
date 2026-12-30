@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { GithubIcon, LinkedinIcon, MailIcon } from "@/components/icons";
+import { GithubIcon, LinkedinIcon, MailIcon } from "@/components/ui/icons";
 import { nav, site } from "@/lib/data";
-import { FlyrankBadge } from "./FlyrankBadge";
+import { FlyrankBadge } from "../ui/FlyrankBadge";
 
 export function Footer() {
   return (
     <footer className="bg-ink text-mist border-t-8 border-teal">
-      <div className="mx-auto max-w-[1080px] px-5 py-14">
+      <div className="mx-auto max-w-270 px-5 py-14">
         <div className="grid gap-10 sm:grid-cols-[1.3fr_1fr_1fr]">
           <div>
             <FlyrankBadge />
@@ -17,9 +17,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="font-display text-2xl">
-              Navigate
-            </p>
+            <p className="font-display text-2xl">Navigate</p>
             <ul className="mt-4 space-y-2 text-sm">
               {nav.map((item) => (
                 <li key={item.href}>
@@ -35,9 +33,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="font-display text-2xl">
-              Elsewhere
-            </p>
+            <p className="font-display text-2xl">Elsewhere</p>
             <ul className="mt-4 space-y-3 text-sm">
               <li>
                 <a
