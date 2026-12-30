@@ -1,14 +1,9 @@
-// ---------------------------------------------------------------------------
-// Site-wide content. Edit the values in this file to update copy across the
-// whole portfolio — components read from here rather than hard-coding text.
-// ---------------------------------------------------------------------------
-
 export const site = {
   name: "Franco Gabriel Oliveros",
   initials: "FO",
   role: "Backend & AI Engineer Intern",
   claim:
-    "I build concurrent backend systems and AI-powered pipelines that stay stable under load.",
+    "Software Engineer building full-stack applications with high-concurrency backends and AI automation pipelines.",
   proof:
     "Proven with Draw Collab — a Socket.IO canvas syncing 50+ simultaneous users at sub-200ms latency, with zero state loss on join. I'm now extending that foundation into backend AI engineering and LLM integration.",
   pitch:
@@ -42,8 +37,6 @@ export type Project = {
   image?: string;
 };
 
-// Lead case study — kept separate so the Proof of Work page can give it full
-// treatment above the secondary grid.
 export const leadProject: Project = {
   slug: "draw-collab",
   title: "Draw Collab",

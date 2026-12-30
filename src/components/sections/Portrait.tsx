@@ -102,7 +102,7 @@ export function Portrait() {
   return (
     <canvas
       ref={ref}
-      className="portrait"
+      className="portrait hidden md:block"
       role="img"
       aria-label="Dithered portrait of Franco"
     />
