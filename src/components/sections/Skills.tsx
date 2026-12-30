@@ -31,7 +31,7 @@ export function Skills() {
         {skillGroups.map((g, i) => (
           <div
             key={g.label}
-            className={`flex flex-col justify-between gap-6 border-2 border-black bg-white p-4 shadow-[12px_12px_0_-2px_var(--shade),12px_12px_0_0_#000] ${layout[g.label]?.card}`}
+            className={`flex flex-col justify-between gap-6 border-2 border-black bg-white p-4 shadow-[12px_12px_0_-2px_var(--shade),12px_12px_0_0_#000] hover:-translate-1! hover:shadow-[18px_18px_0_-2px_var(--shade),18px_18px_0_0_#000] transition-all! ${layout[g.label]?.card}`}
             data-reveal
             style={delay(i)}
           >
