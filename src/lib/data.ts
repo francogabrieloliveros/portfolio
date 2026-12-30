@@ -43,12 +43,14 @@ export const leadProject: Project = {
   blurb: "Real-time collaborative canvas, synced across every open tab.",
   desc: "A collaborative drawing app where every stroke is broadcast to the room the instant it's made. Built the Socket.IO event layer to reconcile concurrent drawing actions from many clients at once without dropping or reordering strokes, and to replay full canvas state to anyone joining mid-session.",
   tags: [
-    "JavaScript",
-    "ExpressJS",
+    "NestJS",
+    "Next.js",
+    "Redis",
     "Socket.IO",
-    "React",
+    "Drizzle",
+    "PostgreSQL",
+    "TypeScript",
     "Tailwind CSS",
-    "Vite",
   ],
   github:
     "https://github.com/francogabrieloliveros/collaborative-drawing-app-client.git",
@@ -58,7 +60,6 @@ export const leadProject: Project = {
     { label: "Sync latency", value: "<200ms" },
     { label: "State loss on join", value: "Zero" },
   ],
-  note: "Server has a ~1 minute cold start on the free tier — give it a moment on first load.",
   image: "/draw.png",
 };
 
@@ -163,6 +164,7 @@ export const skillGroups: { label: string; note?: string; items: string[] }[] =
         "Node.js",
         "Express.js",
         "Socket.IO",
+        "Redis",
         "MongoDB",
         "PostgreSQL",
         "MySQL",

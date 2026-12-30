@@ -33,7 +33,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="font-display text-2xl">Elsewhere</p>
+            <p className="font-display text-2xl">Contacts</p>
             <ul className="mt-4 space-y-3 text-sm">
               <li>
                 <a

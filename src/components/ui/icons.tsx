@@ -1,13 +1,3 @@
-/**
- * Icons come from lucide-react wherever an equivalent exists. They're
- * re-exported under the legacy names so components keep importing from
- * "@/components/icons" with no changes.
- *
- * lucide-react ships no Github/Linkedin brand icons in this version, so those
- * two stay as the original inline SVGs (shortcut: brand logos aren't available
- * in lucide; ceiling: can't swap them for lucide without an SVG asset.
- * Upgrade: add the brand SVGs to /public/icons and import them here).
- */
 export { ArrowRight as ArrowRightIcon } from "lucide-react";
 export { ExternalLink as ExternalLinkIcon } from "lucide-react";
 export { Download as DownloadIcon } from "lucide-react";

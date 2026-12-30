@@ -3,12 +3,19 @@ import Image from "next/image";
 import { Dither } from "../ui/Dither";
 import { useRef, useState } from "react";
 import { leadProject, secondaryProjects, type Project } from "@/lib/data";
+import { FaArrowLeft, FaArrowRight } from "react-icons/fa6";
 
 const all = [leadProject, ...secondaryProjects];
 
 function Card({ p, slide }: { p: Project; slide?: boolean }) {
   return (
-    <article className={slide ? "box slide" : "box"}>
+    <article
+      className={
+        slide
+          ? "box slide transition-all! hover:shadow-[18px_18px_0_#000]!"
+          : "box transition-all! hover:-translate-1 hover:shadow-[18px_18px_0_#000]!"
+      }
+    >
       <div className="thumb" tabIndex={0}>
         <Dither src={`/dither${p.image}`} />
         <Image
@@ -32,11 +39,11 @@ function Card({ p, slide }: { p: Project; slide?: boolean }) {
             ))}
           </dl>
         )}
-        <p className="text-xs font-mono">{p.tags.join(" / ")}</p>
+        <p className="text-xs font-mono">{p.tags.join(" · ")}</p>
         {slide && p.note && <p className="text-sm">{p.note}</p>}
         <div className="row mt-auto">
           <a className="btn" href={p.github} target="_blank" rel="noreferrer">
-            Code
+            GitHub
           </a>
           {p.website && (
             <a
@@ -79,32 +86,6 @@ export function Projects() {
   };
   return (
     <>
-      <div className="row mb-6">
-        {!grid && (
-          <>
-            <button className="btn" onClick={() => step(-1)}>
-              Previous
-            </button>
-            <button className="btn" onClick={() => step(1)}>
-              Next
-            </button>
-          </>
-        )}
-        <button className="btn" onClick={() => setGrid(!grid)}>
-          {grid ? "Back to slides" : `See all ${all.length}`}
-        </button>
-        {grid &&
-          tags.map((t) => (
-            <button
-              key={t}
-              className="btn"
-              aria-pressed={t === tag}
-              onClick={() => setTag(t)}
-            >
-              {t}
-            </button>
-          ))}
-      </div>
       {grid ? (
         <div className="grid">
           {all
@@ -142,10 +123,38 @@ export function Projects() {
           onPointerLeave={release}
         >
           {all.map((p) => (
-            <Card key={p.slug} p={p} slide />
+            <div key={p.slug} className="slide-frame">
+              <Card p={p} slide />
+            </div>
           ))}
         </div>
       )}
+      <div className="row mt-6">
+        {!grid && (
+          <>
+            <button className="btn" onClick={() => step(-1)}>
+              <FaArrowLeft size={24} />
+            </button>
+            <button className="btn" onClick={() => step(1)}>
+              <FaArrowRight size={24} />
+            </button>
+          </>
+        )}
+        <button className="btn" onClick={() => setGrid(!grid)}>
+          {grid ? "Back to slides" : "See all"}
+        </button>
+        {grid &&
+          tags.map((t) => (
+            <button
+              key={t}
+              className="btn"
+              aria-pressed={t === tag}
+              onClick={() => setTag(t)}
+            >
+              {t}
+            </button>
+          ))}
+      </div>
     </>
   );
 }
