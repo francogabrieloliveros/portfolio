@@ -4,6 +4,7 @@ import { nav, site } from "@/lib/data";
 
 export function Header() {
   const [active, setActive] = useState("#hero");
+
   useEffect(() => {
     const io = new IntersectionObserver(
       (es) =>
@@ -16,6 +17,7 @@ export function Header() {
     });
     return () => io.disconnect();
   }, []);
+
   return (
     <nav className="nav box row">
       {nav.map((n) => (
@@ -27,7 +29,11 @@ export function Header() {
           {n.label}
         </a>
       ))}
-      <a href={`mailto:${site.email}`} className="max-sm:hidden!">
+      <a
+        href={site.linkedin}
+        target="_blank"
+        className="max-sm:hidden! bg-teal text-white transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 active:bg-[#232ead]"
+      >
         Connect with me
       </a>
     </nav>

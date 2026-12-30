@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 
 export function Effects() {
   const ref = useRef<HTMLCanvasElement>(null);
+
   useEffect(() => {
     const c = ref.current!,
       x = c.getContext("2d")!;
@@ -24,7 +25,7 @@ export function Effects() {
       x.strokeStyle = "rgba(0,0,0,.16)";
       const point = (a: number, b: number) => {
         const d = Math.hypot(a - px, b - py),
-          R = 140;
+          R = 200;
         const k = d < R ? 1 + 0.55 * s * (1 - d / R) ** 2 : 1;
         return [px + (a - px) * k, py + (b - py) * k] as const;
       };
@@ -36,9 +37,9 @@ export function Effects() {
         for (let t = 0; t <= len + 8; t += 8) x.lineTo(...at(t));
         x.stroke();
       };
-      for (let a = 0; a < innerWidth; a += 64)
+      for (let a = 0; a < innerWidth; a += 128)
         line(innerHeight, (t) => point(a, t));
-      for (let b = 0; b < innerHeight; b += 64)
+      for (let b = 0; b < innerHeight; b += 128)
         line(innerWidth, (t) => point(t, b));
       frame =
         Math.abs(mx - px) + Math.abs(my - py) > 0.5 || (s > 0.01 && s < 0.99)
@@ -90,6 +91,7 @@ export function Effects() {
       removeEventListener("scroll", scroll);
     };
   }, []);
+
   return (
     <>
       <canvas ref={ref} className="grid-fx" aria-hidden />
