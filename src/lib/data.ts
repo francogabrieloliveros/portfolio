@@ -158,37 +158,33 @@ export const skillGroups: { label: string; note?: string; items: string[] }[] =
   [
     {
       label: "Backend",
-      note: "Where the concurrency claim lives",
       items: [
+        "NestJS",
         "Node.js",
         "Express.js",
         "Socket.IO",
         "MongoDB",
+        "PostgreSQL",
         "MySQL",
         "Firebase",
       ],
     },
     {
       label: "AI",
-      note: "The foundation I'm extending into",
       items: [
-        "Python",
-        "Mistral AI API",
-        "LLM Integration",
-        "RAG (in progress)",
-        "MCP (in progress)",
+        "RAG",
+        "MCP",
+        "Vector Databases",
+        "LangChain/ LangGraph",
+        "Vercel AI SDK",
+        "n8n",
+        "Hermes Agent",
+        "Claude Code",
       ],
     },
     {
       label: "Frontend",
-      items: [
-        "React",
-        "Flutter",
-        "Tailwind CSS",
-        "TypeScript",
-        "JavaScript",
-        "Dart",
-      ],
+      items: ["Next.js", "React", "Flutter", "Tailwind CSS"],
     },
     {
       label: "Tools",

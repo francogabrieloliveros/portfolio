@@ -12,7 +12,6 @@ export function Skills() {
         {skillGroups.map((g, i) => (
           <div key={g.label} data-reveal style={delay(i)}>
             <h3 className="text-4xl mb-1">{g.label}</h3>
-            {g.note && <p className="text-sm mb-3">{g.note}</p>}
             <ul>
               {g.items.map((s) => (
                 <li key={s} className="text-xl">
