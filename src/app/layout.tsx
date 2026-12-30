@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 import { site } from "@/lib/data";
-import { Calico } from "@/components/Calico";
+import { Effects } from "@/components/ui/Effects";
+import { Calico } from "@/components/ui/Calico";
 
 const bodyFace = Roboto({
   subsets: ["latin"],
@@ -26,6 +27,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${bodyFace.variable}`}>
       <body>
+        <Effects />
         <Header />
         <main>{children}</main>
         <Footer />

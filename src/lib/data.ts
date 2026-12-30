@@ -1,14 +1,9 @@
-// ---------------------------------------------------------------------------
-// Site-wide content. Edit the values in this file to update copy across the
-// whole portfolio — components read from here rather than hard-coding text.
-// ---------------------------------------------------------------------------
-
 export const site = {
   name: "Franco Gabriel Oliveros",
   initials: "FO",
   role: "Backend & AI Engineer Intern",
   claim:
-    "I build concurrent backend systems and AI-powered pipelines that stay stable under load.",
+    "Software Engineer building full-stack applications with high-concurrency backends and AI automation pipelines.",
   proof:
     "Proven with Draw Collab — a Socket.IO canvas syncing 50+ simultaneous users at sub-200ms latency, with zero state loss on join. I'm now extending that foundation into backend AI engineering and LLM integration.",
   pitch:
@@ -22,10 +17,11 @@ export const site = {
 };
 
 export const nav = [
-  { label: "Home", href: "/" },
-  { label: "Proof of Work", href: "/proof-of-work" },
-  { label: "Contact", href: "/contact" },
-  { label: "About", href: "/about" },
+  { label: "Home", href: "#hero" },
+  { label: "Qualifications", href: "#qualifications" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#proof-of-work" },
+  { label: "About", href: "#about" },
 ] as const;
 
 export type Project = {
@@ -41,20 +37,20 @@ export type Project = {
   image?: string;
 };
 
-// Lead case study — kept separate so the Proof of Work page can give it full
-// treatment above the secondary grid.
 export const leadProject: Project = {
   slug: "draw-collab",
-  title: "Draw Collab",
+  title: "Draw Collab/ Artemis",
   blurb: "Real-time collaborative canvas, synced across every open tab.",
   desc: "A collaborative drawing app where every stroke is broadcast to the room the instant it's made. Built the Socket.IO event layer to reconcile concurrent drawing actions from many clients at once without dropping or reordering strokes, and to replay full canvas state to anyone joining mid-session.",
   tags: [
-    "JavaScript",
-    "ExpressJS",
+    "NestJS",
+    "Next.js",
+    "Redis",
     "Socket.IO",
-    "React",
+    "Drizzle",
+    "PostgreSQL",
+    "TypeScript",
     "Tailwind CSS",
-    "Vite",
   ],
   github:
     "https://github.com/francogabrieloliveros/collaborative-drawing-app-client.git",
@@ -64,7 +60,6 @@ export const leadProject: Project = {
     { label: "Sync latency", value: "<200ms" },
     { label: "State loss on join", value: "Zero" },
   ],
-  note: "Server has a ~1 minute cold start on the free tier — give it a moment on first load.",
   image: "/draw.png",
 };
 
@@ -88,14 +83,13 @@ export const secondaryProjects: Project[] = [
     image: "/farmtotable.png",
   },
   {
-    slug: "chef-bot",
-    title: "Chef Bot",
-    blurb: "LLM-powered recipe suggestions from whatever's left in the fridge.",
-    desc: "Can't think of a dish to cook? Ask Chef Bot. Powered by the Mistral AI API, it recommends recipes based on the ingredients a user has on hand.",
-    tags: ["JavaScript", "React", "Mistral AI", "Vite"],
-    github: "https://github.com/francogabrieloliveros/chef_bot.git",
-    website: "https://chef-bot-three.vercel.app/",
-    image: "/chef.png",
+    slug: "project-mfs",
+    title: "Project MFS",
+    blurb: "Next-word prediction with N-gram, FFNN, and RNN",
+    desc: "Implementing next-word prediction and sentence completion from a prompt through N-gram, Feed Forward Neural Networks, and Recurrent Neural Networks with raw NumPy.",
+    tags: ["Python", "NumPy", "ML"],
+    github: "https://github.com/francogabrieloliveros/project-mfs",
+    image: "/mfs.png",
   },
   {
     slug: "palayok",
@@ -109,6 +103,16 @@ export const secondaryProjects: Project[] = [
     image: "/palayok.png",
   },
   {
+    slug: "hugot-hanay",
+    title: "Hugot Hanay",
+    blurb: "A cryptic word game that treats Filipino as a language of its own.",
+    desc: "Inspired by Minute Cryptic, Hugot Hanay tests Filipino knowledge by blending wit, wordplay, and linguistic creativity to highlight that Filipino is not an inferior language.",
+    tags: ["JavaScript", "React", "Tailwind CSS", "Vite"],
+    github: "https://github.com/francogabrieloliveros/hugot-hanay.git",
+    website: "https://hugot-hanay.vercel.app/",
+    image: "/hugot.png",
+  },
+  {
     slug: "aerio-katharos",
     title: "Aerio Katharos",
     blurb: "Simplex optimization for the cheapest path to a pollution target.",
@@ -120,14 +124,14 @@ export const secondaryProjects: Project[] = [
     image: "/aerio.png",
   },
   {
-    slug: "hugot-hanay",
-    title: "Hugot Hanay",
-    blurb: "A cryptic word game that treats Filipino as a language of its own.",
-    desc: "Inspired by Minute Cryptic, Hugot Hanay tests Filipino knowledge by blending wit, wordplay, and linguistic creativity to highlight that Filipino is not an inferior language.",
-    tags: ["JavaScript", "React", "Tailwind CSS", "Vite"],
-    github: "https://github.com/francogabrieloliveros/hugot-hanay.git",
-    website: "https://hugot-hanay.vercel.app/",
-    image: "/hugot.png",
+    slug: "chef-bot",
+    title: "Chef Bot",
+    blurb: "LLM-powered recipe suggestions from whatever's left in the fridge.",
+    desc: "Can't think of a dish to cook? Ask Chef Bot. Powered by the Mistral AI API, it recommends recipes based on the ingredients a user has on hand.",
+    tags: ["JavaScript", "React", "Mistral AI", "Vite"],
+    github: "https://github.com/francogabrieloliveros/chef_bot.git",
+    website: "https://chef-bot-three.vercel.app/",
+    image: "/chef.png",
   },
   {
     slug: "gloflex",
@@ -164,37 +168,34 @@ export const skillGroups: { label: string; note?: string; items: string[] }[] =
   [
     {
       label: "Backend",
-      note: "Where the concurrency claim lives",
       items: [
+        "NestJS",
         "Node.js",
         "Express.js",
         "Socket.IO",
+        "Redis",
         "MongoDB",
+        "PostgreSQL",
         "MySQL",
         "Firebase",
       ],
     },
     {
       label: "AI",
-      note: "The foundation I'm extending into",
       items: [
-        "Python",
-        "Mistral AI API",
-        "LLM Integration",
-        "RAG (in progress)",
-        "MCP (in progress)",
+        "RAG",
+        "MCP",
+        "Vector Databases",
+        "LangChain/ LangGraph",
+        "Vercel AI SDK",
+        "n8n",
+        "Hermes Agent",
+        "Claude Code",
       ],
     },
     {
       label: "Frontend",
-      items: [
-        "React",
-        "Flutter",
-        "Tailwind CSS",
-        "TypeScript",
-        "JavaScript",
-        "Dart",
-      ],
+      items: ["Next.js", "React", "Flutter", "Tailwind CSS"],
     },
     {
       label: "Tools",
@@ -212,17 +213,37 @@ export const languages = [
   "R",
 ];
 
-export type EducationItem = {
-  school: string;
-  location: string;
+export type QualificationItem = {
+  organization: string;
+  location?: string;
   period: string;
   detail?: string;
+  points?: string[];
   tags?: string[];
 };
 
-export const education: EducationItem[] = [
+export const qualification: QualificationItem[] = [
   {
-    school: "University of the Philippines Los Baños",
+    organization: "FlyRank AI",
+    detail: "Backend AI Engineering Intern",
+    period: "July 2026 — August 2026",
+    points: [
+      "Built a job matching workflow using n8n and NVIDIA Nemotron-3 Super that routinely fetches jobs, evaluates listing requirements against personal technical skills, and appends promising matches to Google Sheets.",
+      "Automated end-to-end API validation by engineering an autonomous agent with the Vercel AI SDK that executes multi-step tool calling to test endpoints, simulate edge cases, detect runtime errors, and write execution summaries.",
+      "Engineered an automated image classification API that achieved 70% accuracy by utilizing cosine similarity on embedded vectors generated through Nex-N2.5 Pro vision and NVIDIA Llama-Nemotron embeddings.",
+    ],
+    tags: [
+      "Next.js",
+      "PostgreSQL",
+      "n8n",
+      "MCP",
+      "Vercel AI SDK",
+      "Embeddings",
+      "Claude Code",
+    ],
+  },
+  {
+    organization: "University of the Philippines Los Baños",
     location: "Laguna, Philippines",
     period: "2024 — Present",
     detail: "BS Computer Science",
@@ -241,24 +262,24 @@ export const education: EducationItem[] = [
     ],
   },
   {
-    school: "Calamba City Science Integrated School",
+    organization: "Calamba City Science Integrated School",
     location: "Laguna, Philippines",
     period: "2022 — 2024",
-    tags: ["Arduino"],
+    tags: ["C", "Arduino"],
   },
 ];
 
 export const capabilities = [
   {
-    title: "Real-time, multi-user systems",
-    desc: "Event-driven backends that keep shared state consistent as concurrent clients join, act, and leave — the Socket.IO layer behind Draw Collab.",
+    title: "Multi-user systems",
+    desc: "Event-driven backends that keep shared state consistent as concurrent clients join, act, and leave; the Socket.IO layer behind Draw Collab.",
   },
   {
-    title: "AI-powered products",
-    desc: "LLM-backed features, from simple API integrations like Chef Bot to the RAG and MCP-driven systems I'm currently building toward.",
+    title: "AI Integration",
+    desc: "LLM-backed features, from simple API integrations like Chef Bot to the RAG and MCP-driven systems.",
   },
   {
-    title: "Full-stack delivery",
-    desc: "Comfortable owning a feature end to end — React/Flutter interfaces, Express/Node APIs, and the CI/CD to ship them (GitHub Actions, Docker).",
+    title: "Full-stack",
+    desc: "React/Flutter interfaces, Express/Node APIs, and the CI/CD to ship them (GitHub Actions, Docker).",
   },
 ];

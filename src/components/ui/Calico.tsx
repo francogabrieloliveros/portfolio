@@ -31,9 +31,12 @@ export function Calico() {
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
       {isOpen && (
-        <div className="flex h-96 w-80 flex-col overflow-hidden rounded-2xl border border-[rgba(255,255,255,0.5)] bg-white/70 shadow-lg backdrop-blur-[3px]">
-          <div className="flex-1 space-y-3 overflow-y-auto p-4">
-            <div className="max-w-[85%] rounded-xl bg-white/80 px-3 py-2 text-sm text-gray-800">
+        <div className="box flex h-96 w-[min(20rem,calc(100vw-48px))] flex-col">
+          <div
+            data-lenis-prevent
+            className="flex-1 space-y-3 overflow-y-auto p-4"
+          >
+            <div className="max-w-[85%] border border-ink bg-white px-3 py-2 text-sm text-gray-800">
               Hi I&apos;m Calico! Franco&apos;s AI chatbot assistant. How can I
               help you today?
             </div>
@@ -41,10 +44,10 @@ export function Calico() {
             {messages.map((message) => (
               <div
                 key={message.id}
-                className={`max-w-[85%] rounded-xl px-3 py-2 text-sm ${
+                className={`max-w-[85%] px-3 py-2 text-sm ${
                   message.role === "user"
-                    ? "ml-auto bg-neutral-900 text-white"
-                    : "bg-white/80 text-gray-800"
+                    ? "ml-auto bg-ink text-mist"
+                    : "border border-ink bg-white text-ink"
                 }`}
               >
                 {message.parts.map((part, i) => {
@@ -57,7 +60,7 @@ export function Calico() {
             ))}
 
             {status === "submitted" && (
-              <div className="max-w-[85%] rounded-xl bg-white/80 px-3 py-2 text-sm text-gray-500">
+              <div className="max-w-[85%] border border-ink bg-white px-3 py-2 text-sm text-gray-500">
                 Calico is typing…
               </div>
             )}
@@ -68,18 +71,18 @@ export function Calico() {
               e.preventDefault();
               handleSend();
             }}
-            className="flex gap-2 border-t border-[rgba(255,255,255,0.5)] p-2"
+            className="flex gap-2 border-t-2 border-ink p-2"
           >
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask Calico..."
-              className="flex-1 rounded-full bg-white/60 px-3 py-2 text-sm text-gray-800 outline-none placeholder:text-gray-500"
+              className="min-w-0 flex-1 border border-ink bg-white px-3 py-2 text-sm"
             />
             <button
               type="submit"
               disabled={status !== "ready"}
-              className="rounded-full bg-neutral-900 px-3 py-2 text-sm text-white disabled:opacity-50"
+              className="btn text-sm disabled:opacity-50"
             >
               Send
             </button>
@@ -90,7 +93,7 @@ export function Calico() {
       <button
         onClick={handleToggle}
         aria-label={isOpen ? "Close Calico chat" : "Chat with Calico"}
-        className="flex items-center justify-center rounded-full border border-[rgba(255,255,255,0.5)] bg-white/40 px-5 py-3 text-sm font-medium text-gray-800 shadow-lg backdrop-blur-[3px]"
+        className="btn text-sm shadow-[4px_4px_0_#000]"
       >
         {isOpen ? (
           <span className="text-lg leading-none">&times;</span>
