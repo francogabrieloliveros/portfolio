@@ -179,6 +179,10 @@ body::before {
     bottom: 0;
     width: min(65%, 540px);
     aspect-ratio: 420/447;
+    /* Decorative canvas can overlap the hero buttons at small sizes;
+       let clicks pass through to them. Its interaction is driven by a
+       window-level pointermove listener, not the canvas itself. */
+    pointer-events: none;
 }
 .intro {
     position: relative;
